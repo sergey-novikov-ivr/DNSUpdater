@@ -1,0 +1,48 @@
+{
+	"ipDetectionService": {
+		"upnp": {
+		},
+		"web": {
+			"hosts": [
+				{"url": "http://checkip.amazonaws.com/"},
+				{"url": "http://checkip.dyndns.com/"},
+				{"url": "http://www.tracemyip.org/"},
+				{"url": "http://getmyipaddress.org/"},
+				{"url": "http://myip.is/"},
+				{"url": "http://www.myip.ru/"},
+				{"url": "https://www.whatismypublicip.com/"},
+				{"url": "https://www.whatismyip.com/"},
+				{"url": "http://whatismyip.host/"},
+				{"url": "https://www.ipchicken.com/"},
+				{"url": "https://www.yougetsignal.com/what-is-my-ip-address/"}
+			],
+			"connectionTimeout": 20000,
+			"readTimeout": 30000
+		},
+		"checkInterval": 60000
+	},
+	"domainRegistrarsConfiguration": {
+		"nameSilo": {
+			"name": "NameSilo",
+			"host": "https://www.namesilo.com",
+			"key": "KEY"
+		},
+		"godaddy": {
+			"name": "GoDaddy",
+			"host": "https://api.godaddy.com",
+			"key": "KEY",
+			"secret": "SECRET"
+		}
+	},	
+	"domains": {
+		"nameSilo": [
+			{       
+				"domain": "example.com",
+				"type": "A",
+				"name": "",
+				"ttl": 3600,
+				"disabled": false
+			}
+		]
+	}
+}

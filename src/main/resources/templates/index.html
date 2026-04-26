@@ -1,0 +1,71 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
+<html xmlns:th="http://www.thymeleaf.org">
+
+	<!-- HEADER START -->
+	<head th:replace="~{templates/header :: header}">
+	</head>
+	<!-- HEADER END -->
+
+	<body>
+		<!-- PANEL START -->
+		<footer th:replace="~{templates/bootstrap-nav-panel :: bootstrap-nav-panel}">			
+		</footer>
+		<!-- PANEL END -->
+
+		<div class="container">			
+							
+			<div class="panel panel-default">
+				<div class="panel-heading"><strong>IP Detection services</strong></div>
+				<div class="panel-body">
+					Current IP-address: <b th:text="${currentIPAddress}">127.0.0.1</b><br>
+					<table style="width:100%" class="table">
+						<thead>
+							<tr>
+								<th>Url</th>
+								<th>Available</th>
+								<th>Last update</th>
+							</tr>
+						</thead>
+						<tbody>							
+							<tr th:each="host: ${config.ipDetectionService.web.hosts}">
+								<td th:text="${host.url}"></td>
+								<td th:text="${host.active}"></td>
+								<td th:text="${host.lastRequest}"></td>
+							</tr>
+						</tbody>						
+					</table>	
+				</div>
+			</div>
+
+			<div class="panel panel-default">
+				<div class="panel-heading"><strong>DNS API</strong></div>
+				<div class="panel-body">
+					
+					<table style="width:100%" class="table">
+						<thead>
+							<tr>
+								<th>DNS Provider</th>
+								<th>Host</th>
+								<th>Last update</th>
+							</tr>
+						</thead>
+						<tbody>							
+							<tr th:each="domainRegistarsConfig : ${config.domainRegistrarsConfiguration}">								
+								<td th:text="${domainRegistarsConfig.value.name}"></td>
+								<td th:text="${domainRegistarsConfig.value.host}"></td>
+								<td th:text="${domainRegistarsConfig.value.lastRequest}"></td>
+							</tr>							
+						</tbody>						
+					</table>
+					
+					
+					
+					
+					
+					<!--Last update: <b th:text="${config.godaddyConfiguration.lastRequest}"></b><br> -->
+				</div>
+			</div>
+				
+		</div>
+	</body>
+</html>
